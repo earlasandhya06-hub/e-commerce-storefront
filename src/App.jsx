@@ -1,5 +1,5 @@
 
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { Routes, Route } from "react-router-dom";
 
 import "./App.css";
 
@@ -23,37 +23,35 @@ function App() {
   return (
     <CartProvider>
       <WishlistProvider>
-        <BrowserRouter basename="/e-commerce-storefront">
-          <Navbar />
+        <Navbar />
 
-          <Routes>
-            <Route path="/" element={<Home />} />
+        <Routes>
+          <Route path="/" element={<Home />} />
 
-            <Route
-              path="/product/:id"
-              element={<ProductDetails />}
-            />
+          <Route
+            path="/product/:id"
+            element={<ProductDetails />}
+          />
 
-            <Route path="/cart" element={<Cart />} />
+          <Route path="/cart" element={<Cart />} />
 
-            <Route
-              path="/order-success"
-              element={<OrderSuccess />}
-            />
+          <Route
+            path="/order-success"
+            element={<OrderSuccess />}
+          />
 
-            <Route path="/contact" element={<Contact />} />
+          <Route path="/contact" element={<Contact />} />
 
-            <Route path="/about" element={<About />} />
+          <Route path="/about" element={<About />} />
 
-            <Route path="/wishlist" element={<Wishlist />} />
+          <Route path="/wishlist" element={<Wishlist />} />
 
-            <Route path="*" element={<NotFound />} />
-          </Routes>
+          <Route path="*" element={<NotFound />} />
+        </Routes>
 
-          <BackToTop />
+        <BackToTop />
 
-          <Footer />
-        </BrowserRouter>
+        <Footer />
       </WishlistProvider>
     </CartProvider>
   );
